@@ -10,7 +10,7 @@ async function WeatherPage({params,searchParams}) {
     const resolved=await getResolvedLatLong(location,latitude,longitude)
 
        if(resolved?.lat && resolved?.lon){
-    return    <WeatherComponent lat={latitude} lon={longitude} />
+    return    <WeatherComponent lat={resolved.lat} lon={resolved.lon} />
 
 
    }else{

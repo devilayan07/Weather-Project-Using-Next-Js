@@ -11,7 +11,7 @@ async function page({params,searchParams}) {
   
     if(resolved?.lat && resolved?.lon){
        return (
-    <LocationInfo lat={latitude} lon={longitude}/>
+    <LocationInfo lat={resolved.lat} lon={resolved.lon}/>
   )
 
     }else{

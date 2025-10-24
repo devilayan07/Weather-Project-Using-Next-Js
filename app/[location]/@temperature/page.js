@@ -9,7 +9,7 @@ async function TemperaturePage({params,searchParams}) {
 
   if(resolved?.lat && resolved?.lon){
      return (
-    <TemperatureComponent lat={latitude} lon={longitude}/>
+    <TemperatureComponent lat={resolved.lat} lon={resolved.lon}/>
   )
 
   }
