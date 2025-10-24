@@ -1,0 +1,20 @@
+import AQIComponent from '@/components/AQIComponent'
+import NoLocationInfo from '@/components/NoLocationInfo'
+import { getResolvedLatLong } from '@/lib/location-info'
+import React from 'react'
+
+async function AQIPage({params,searchParams}) {
+  const {location}=params
+  const{latitude,longitude}=searchParams
+   
+  const resolved=await getResolvedLatLong(location,latitude,longitude)
+   if(resolved?.lat && resolved?.lon){
+    return     <AQIComponent lat={latitude} lon={longitude}/>
+
+   }else{
+     return  <NoLocationInfo location={location}/>
+   }
+  
+}
+
+export default AQIPage
